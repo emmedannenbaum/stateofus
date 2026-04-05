@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>State of Us — The operating system for your relationship.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:#FAF7F2;font-family:'Inter',sans-serif;color:#1A1714}
+
+    /* NAV */
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.5rem;background:#FAF7F2;border-bottom:0.5px solid rgba(26,23,20,0.1);position:sticky;top:0;z-index:100}
+    .nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+    .logo-text{font-family:'Georgia',serif;font-size:17px;color:#1A1714;letter-spacing:0.3px}
+    .nav-links{display:flex;gap:2rem;align-items:center}
+    .nav-link{font-size:13px;color:rgba(26,23,20,0.5);cursor:pointer;transition:color 0.15s;border:none;background:none;font-family:'Inter',sans-serif;padding:0}
+    .nav-link:hover,.nav-link.active{color:#1A1714}
+    .nav-cta{background:#1A1714;color:#FAF7F2;border:none;padding:8px 20px;border-radius:6px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif}
+
+    /* PAGES */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* BUTTONS */
+    .btn-primary{background:#C4622D;color:#FAF7F2;border:none;padding:11px 26px;border-radius:6px;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif}
+    .btn-ghost{background:transparent;color:#F5F0E8;border:0.5px solid rgba(245,240,232,0.3);padding:11px 26px;border-radius:6px;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif}
+
+    /* SHARED */
+    .sec-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(26,23,20,0.35);text-align:center;margin-bottom:0.75rem}
+    .sec-h{font-family:'Georgia',serif;font-size:30px;font-weight:400;color:#1A1714;text-align:center;margin-bottom:2rem}
+
+    /* FOOTER */
+    .footer{background:#0A0A0A;padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid rgba(245,240,232,0.08)}
+    .foot-logo{font-family:'Georgia',serif;font-size:14px;color:rgba(245,240,232,0.5);letter-spacing:0.3px}
+    .foot-links{display:flex;gap:1.5rem}
+    .foot-link{font-size:12px;color:rgba(245,240,232,0.3);cursor:pointer;border:none;background:none;font-family:'Inter',sans-serif}
+    .foot-link:hover{color:rgba(245,240,232,0.6)}
+    .foot-tag{font-size:11px;color:rgba(245,240,232,0.2)}
+
+    /* ── HOME ── */
+    .home-hero{background:#0A0A0A;padding:5rem 2.5rem;text-align:center}
+    .home-hero h1{font-family:'Georgia',serif;font-size:48px;font-weight:400;color:#F5F0E8;line-height:1.15;max-width:640px;margin:0 auto 1.25rem}
+    .home-hero p{font-size:16px;color:rgba(245,240,232,0.55);max-width:440px;margin:0 auto 2.5rem;line-height:1.7}
+    .hero-btns{display:flex;gap:12px;justify-content:center}
+    .home-pain{padding:4rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;max-width:860px;margin:0 auto}
+    .pain-item{text-align:center}
+    .pain-q{font-family:'Georgia',serif;font-size:19px;color:rgba(26,23,20,0.8);line-height:1.4;margin-bottom:0.5rem}
+    .pain-a{font-size:12px;color:#C4622D;letter-spacing:0.04em}
+    .home-pillars{padding:4rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;max-width:920px;margin:0 auto}
+    .pillar{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.5rem;cursor:pointer;transition:border-color 0.2s}
+    .pillar:hover{border-color:rgba(196,98,45,0.4)}
+    .pillar-badge{font-size:10px;color:#C4622D;border:0.5px solid rgba(196,98,45,0.3);border-radius:3px;padding:2px 8px;display:inline-block;margin-bottom:0.75rem}
+    .pillar h3{font-size:15px;font-weight:500;margin-bottom:6px;color:#1A1714}
+    .pillar p{font-size:12px;color:rgba(26,23,20,0.5);line-height:1.6}
+    .home-report{padding:4rem 2.5rem;background:white;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .report-inner{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+    .report-card{background:#FAF7F2;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.5rem}
+    .rcard-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .rcard-title{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(26,23,20,0.35)}
+    .rcard-date{font-size:11px;color:rgba(26,23,20,0.25)}
+    .metric{display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid rgba(26,23,20,0.06);font-size:13px}
+    .metric-l{color:rgba(26,23,20,0.5)}
+    .metric-v{font-weight:500;color:#1A1714}
+    .metric-v.up{color:#0F6E56}
+    .metric-v.ov{color:#C4622D}
+    .agenda-item{display:flex;gap:8px;padding:8px 0;border-bottom:0.5px solid rgba(26,23,20,0.05)}
+    .adot{width:5px;height:5px;border-radius:50%;background:#C4622D;margin-top:5px;flex-shrink:0}
+    .atext{font-size:12px;color:rgba(26,23,20,0.6);line-height:1.5}
+
+    /* ── HOME PREMIUM ── */
+    .home-premium{padding:4rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .premium-intro{text-align:center;font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7;max-width:520px;margin:0 auto 2.5rem}
+    .premium-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;max-width:900px;margin:0 auto 1.5rem}
+    .premium-item{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:10px;padding:1.25rem 1rem;text-align:center}
+    .premium-icon{width:32px;height:32px;background:rgba(196,98,45,0.08);border-radius:50%;margin:0 auto 0.75rem;display:flex;align-items:center;justify-content:center}
+    .premium-item h4{font-size:12px;font-weight:500;color:#1A1714;margin-bottom:4px;line-height:1.4}
+    .premium-item p{font-size:11px;color:rgba(26,23,20,0.4);line-height:1.4}
+    .premium-note{text-align:center;font-size:13px;color:rgba(26,23,20,0.35);max-width:420px;margin:0 auto}
+    .premium-note em{font-style:italic;color:rgba(26,23,20,0.5)}
+
+    .home-waitlist{padding:5rem 2.5rem;text-align:center;background:#0A0A0A}
+    .home-waitlist h2{font-family:'Georgia',serif;font-size:34px;font-weight:400;color:#F5F0E8;margin-bottom:0.75rem}
+    .home-waitlist p{font-size:14px;color:rgba(245,240,232,0.4);margin-bottom:2rem}
+    .wl-form{display:flex;gap:10px;justify-content:center;max-width:400px;margin:0 auto}
+    .wl-form input{flex:1;background:#141414;border:0.5px solid rgba(245,240,232,0.15);border-radius:6px;padding:10px 14px;color:#F5F0E8;font-size:14px;font-family:'Inter',sans-serif;outline:none}
+    .wl-form input::placeholder{color:rgba(245,240,232,0.25)}
+
+    /* ── HOW IT WORKS ── */
+    .hiw-hero{background:#0A0A0A;padding:4rem 2.5rem;text-align:center}
+    .hiw-hero h1{font-family:'Georgia',serif;font-size:38px;font-weight:400;color:#F5F0E8;margin-bottom:0.75rem}
+    .hiw-hero p{font-size:15px;color:rgba(245,240,232,0.5);max-width:460px;margin:0 auto;line-height:1.7}
+
+    /* Step flow */
+    .step-flow{padding:4rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .step-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:960px;margin:0 auto;position:relative}
+    .step-grid::before{content:'';position:absolute;top:22px;left:calc(12.5% + 16px);right:calc(12.5% + 16px);height:1px;background:rgba(196,98,45,0.2);z-index:0}
+    .step-item{text-align:center;padding:0 1rem;position:relative;z-index:1}
+    .step-num{width:44px;height:44px;border-radius:50%;background:#FAF7F2;border:1px solid rgba(196,98,45,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'Georgia',serif;font-size:15px;color:#C4622D}
+    .step-title{font-size:14px;font-weight:500;color:#1A1714;margin-bottom:0.4rem}
+    .step-desc{font-size:12px;color:rgba(26,23,20,0.45);line-height:1.6}
+
+    /* Package picker */
+    .package-section{padding:3rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08);background:white}
+    .package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:600px;margin:0 auto}
+    .pkg-card{border:0.5px solid rgba(26,23,20,0.12);border-radius:14px;padding:2rem;cursor:pointer;transition:border-color 0.2s;background:#FAF7F2}
+    .pkg-card:hover,.pkg-card.sel{border-color:#C4622D;border-width:1px}
+    .pkg-badge{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#C4622D;margin-bottom:0.5rem;display:block}
+    .pkg-card h3{font-family:'Georgia',serif;font-size:20px;font-weight:400;color:#1A1714;margin-bottom:0.5rem}
+    .pkg-card p{font-size:13px;color:rgba(26,23,20,0.5);line-height:1.6;margin-bottom:1rem}
+    .pkg-includes{font-size:11px;color:rgba(26,23,20,0.35);border-top:0.5px solid rgba(26,23,20,0.08);padding-top:0.75rem;line-height:1.7}
+    .pkg-includes strong{color:rgba(26,23,20,0.5);font-weight:500}
+
+    /* Report delivery */
+    .report-delivery{padding:3rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+
+    /* Spark Cards section */
+    .spark-section{padding:3rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .spark-intro{max-width:560px;margin:0 auto 2.5rem;text-align:center}
+    .spark-intro p{font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7}
+    .cards-layout{display:grid;grid-template-columns:260px 1fr;gap:2rem;max-width:1060px;margin:0 auto}
+    .sidebar{display:flex;flex-direction:column;gap:1rem}
+    .scard{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.25rem}
+    .sc-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(26,23,20,0.35);margin-bottom:0.75rem}
+    .sc-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid rgba(26,23,20,0.06);font-size:12px}
+    .sc-k{color:rgba(26,23,20,0.5)}
+    .sc-v{font-weight:500;color:#1A1714}
+    .sc-v.hi{color:#0F6E56}.sc-v.md{color:#C4622D}.sc-v.lo{color:#993C1D}
+    .bar-wrap{margin-top:0.75rem}
+    .bar-labels{display:flex;justify-content:space-between;margin-bottom:3px}
+    .bar-labels span{font-size:10px;color:rgba(26,23,20,0.4)}
+    .bar-track{background:rgba(26,23,20,0.08);border-radius:2px;height:3px;margin-bottom:7px}
+    .bar-fill{height:3px;border-radius:2px;background:#C4622D}
+    .tpill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 9px;border-radius:20px;margin:2px;border:0.5px solid rgba(26,23,20,0.12);color:rgba(26,23,20,0.5);cursor:pointer}
+    .tpill.on{background:rgba(196,98,45,0.08);border-color:rgba(196,98,45,0.3);color:#993C1D}
+    .tpdot{width:4px;height:4px;border-radius:50%;background:currentColor}
+    .card-feed{display:flex;flex-direction:column;gap:1.25rem}
+    .ccard{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:14px;padding:1.75rem}
+    .ccard.feat{border-color:rgba(196,98,45,0.35);border-width:1px}
+    .ctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+    .ctype{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(26,23,20,0.35)}
+    .cbadges{display:flex;gap:5px;flex-wrap:wrap}
+    .cbadge{font-size:10px;padding:2px 7px;border-radius:3px}
+    .cb-f{background:rgba(196,98,45,0.1);color:#993C1D}
+    .cb-s{background:rgba(29,158,117,0.1);color:#0F6E56}
+    .cb-a{background:rgba(26,23,20,0.05);color:rgba(26,23,20,0.45)}
+    .cq{font-family:'Georgia',serif;font-size:18px;font-weight:400;color:#1A1714;line-height:1.45;margin-bottom:1rem}
+    .cctx{font-size:12px;color:rgba(26,23,20,0.5);line-height:1.6;padding:0.75rem 1rem;background:rgba(26,23,20,0.02);border-radius:8px;border-left:2px solid rgba(196,98,45,0.3);margin-bottom:1rem}
+    .cctx strong{color:#C4622D;font-weight:500}
+    .cprompts{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+    .cpbtn{text-align:left;background:rgba(26,23,20,0.02);border:0.5px solid rgba(26,23,20,0.1);border-radius:8px;padding:9px 13px;font-size:12px;color:rgba(26,23,20,0.65);cursor:pointer;font-family:'Inter',sans-serif;line-height:1.5;transition:all 0.15s}
+    .cpbtn:hover,.cpbtn.sel{background:rgba(196,98,45,0.06);border-color:rgba(196,98,45,0.25);color:#1A1714}
+    .cfoot{display:flex;justify-content:space-between;align-items:center;padding-top:0.75rem;border-top:0.5px solid rgba(26,23,20,0.07)}
+    .clearn{font-size:11px;color:rgba(26,23,20,0.35);display:flex;align-items:center;gap:5px}
+    .ldot{width:5px;height:5px;border-radius:50%;background:#5DCAA5;display:inline-block}
+    .cacts{display:flex;gap:7px}
+    .abtn{font-size:12px;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;border:0.5px solid rgba(26,23,20,0.15);background:transparent;color:rgba(26,23,20,0.6)}
+    .abtn.pri{background:#1A1714;color:#FAF7F2;border-color:#1A1714}
+
+    /* ── OFFSITE ── */
+    .off-hero{background:#0A0A0A;padding:4rem 2.5rem;text-align:center}
+    .off-hero h1{font-family:'Georgia',serif;font-size:38px;font-weight:400;color:#F5F0E8;margin-bottom:0.75rem}
+    .off-hero p{font-size:15px;color:rgba(245,240,232,0.5);max-width:460px;margin:0 auto 2rem;line-height:1.7}
+    .off-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:500px;margin:0 auto}
+    .otype{background:#141414;border:0.5px solid rgba(245,240,232,0.12);border-radius:10px;padding:1.5rem;cursor:pointer;transition:border-color 0.2s}
+    .otype:hover,.otype.sel{border-color:#C4622D}
+    .otype-badge{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#C4622D;margin-bottom:6px;display:block}
+    .otype h3{font-size:15px;font-weight:500;color:#F5F0E8;margin-bottom:4px}
+    .otype p{font-size:12px;color:rgba(245,240,232,0.4);line-height:1.5;margin-bottom:0.75rem}
+    .otype-includes{font-size:10px;color:rgba(245,240,232,0.25);line-height:1.6;border-top:0.5px solid rgba(245,240,232,0.08);padding-top:0.75rem}
+    .venue-section{padding:3rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .venue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;max-width:920px;margin:2rem auto 0}
+    .vcard{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s}
+    .vcard:hover{border-color:rgba(196,98,45,0.4)}
+    .vimg{height:140px;display:flex;align-items:flex-end;padding:1rem;position:relative;overflow:hidden}
+    .vforest{background:linear-gradient(160deg,#085041,#1D9E75 50%,#3B6D11)}
+    .vcoast{background:linear-gradient(160deg,#042C53,#185FA5 50%,#378ADD)}
+    .vdesert{background:linear-gradient(160deg,#412402,#BA7517 50%,#EF9F27)}
+    .vmountain{background:linear-gradient(160deg,#26215C,#534AB7 50%,#7F77DD)}
+    .vwine{background:linear-gradient(160deg,#4B1528,#993556 50%,#D4537E)}
+    .vcity{background:linear-gradient(160deg,#2C2C2A,#5F5E5A 50%,#888780)}
+    .vtype{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(245,240,232,0.85);background:rgba(10,10,10,0.55);padding:3px 8px;border-radius:3px;position:relative;z-index:2}
+    .vbody{padding:1rem 1.25rem}
+    .vname{font-size:14px;font-weight:500;color:#1A1714;margin-bottom:2px}
+    .vloc{font-size:11px;color:rgba(26,23,20,0.4);margin-bottom:8px}
+    .vtags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+    .vtag{font-size:10px;padding:2px 7px;border-radius:3px;background:rgba(26,23,20,0.05);color:rgba(26,23,20,0.45)}
+    .vprice{font-size:13px;color:#C4622D;font-weight:500}
+
+    /* Things to consider */
+    .consider-section{padding:3rem 2.5rem;background:white;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .consider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;max-width:860px;margin:2rem auto 0}
+    .consider-item{border:0.5px solid rgba(26,23,20,0.1);border-radius:10px;padding:1.25rem}
+    .consider-item h4{font-size:13px;font-weight:500;color:#1A1714;margin-bottom:6px}
+    .consider-item p{font-size:12px;color:rgba(26,23,20,0.5);line-height:1.6}
+
+    .agenda-section{padding:3rem 2.5rem;background:#FAF7F2;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .agenda-inner{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+    .agenda-card{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.5rem}
+    .ahead{display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .avname{font-size:13px;font-weight:500;color:#1A1714}
+    .avloc{font-size:11px;color:rgba(26,23,20,0.35);margin-top:2px}
+    .adate{font-size:11px;color:rgba(26,23,20,0.3);text-align:right}
+    .ablock{padding:9px 0;border-bottom:0.5px solid rgba(26,23,20,0.06)}
+    .atime{font-size:10px;letter-spacing:0.06em;color:rgba(26,23,20,0.3);text-transform:uppercase;margin-bottom:2px}
+    .atitle{font-size:13px;color:#1A1714;margin-bottom:2px}
+    .asub{font-size:11px;color:rgba(26,23,20,0.45)}
+    .atag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;margin-top:3px}
+    .at-f{background:rgba(196,98,45,0.1);color:#993C1D}
+    .at-s{background:rgba(29,158,117,0.1);color:#0F6E56}
+    .at-g{background:rgba(127,119,221,0.1);color:#534AB7}
+    .at-fr{background:rgba(26,23,20,0.05);color:rgba(26,23,20,0.4)}
+    .nature-strip{padding:3rem 2.5rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .nature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;max-width:860px;margin:2rem auto 0}
+    .nfeat{text-align:center;padding:1.25rem 1rem;background:white;border:0.5px solid rgba(26,23,20,0.08);border-radius:10px}
+    .nfeat h4{font-size:13px;font-weight:500;color:#1A1714;margin-bottom:4px;margin-top:8px}
+    .nfeat p{font-size:11px;color:rgba(26,23,20,0.45);line-height:1.5}
+    .nicon{width:36px;height:36px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+
+    /* ── REPORT ── */
+    .rep-hero{background:#0A0A0A;padding:4rem 2.5rem;text-align:center}
+    .rep-hero h1{font-family:'Georgia',serif;font-size:38px;font-weight:400;color:#F5F0E8;margin-bottom:0.75rem}
+    .rep-hero p{font-size:15px;color:rgba(245,240,232,0.5);max-width:460px;margin:0 auto;line-height:1.7}
+    .rep-main{padding:3rem 2.5rem;max-width:860px;margin:0 auto}
+    .rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.5rem}
+    .stat-card{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.25rem}
+    .stat-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(26,23,20,0.35);margin-bottom:4px}
+    .stat-val{font-size:28px;font-family:'Georgia',serif;font-weight:400;color:#1A1714}
+    .stat-val.up{color:#0F6E56}
+    .stat-val.ov{color:#C4622D}
+    .stat-sub{font-size:12px;color:rgba(26,23,20,0.4);margin-top:3px}
+    .rep-full{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+    .rep-full-head{display:flex;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid rgba(26,23,20,0.08)}
+    .spend-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:0.5px solid rgba(26,23,20,0.06)}
+    .spend-cat{font-size:13px;color:rgba(26,23,20,0.6);width:100px}
+    .spend-bar-wrap{flex:1}
+    .spend-track{background:rgba(26,23,20,0.07);border-radius:2px;height:5px}
+    .spend-fill{height:5px;border-radius:2px}
+    .spend-nums{display:flex;justify-content:space-between;font-size:11px;margin-top:3px}
+    .spend-spent{color:rgba(26,23,20,0.5)}
+    .spend-budget{color:rgba(26,23,20,0.3)}
+    .agenda-full{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:12px;padding:1.5rem}
+
+    /* ── WAITLIST ── */
+    .wl-hero{background:#0A0A0A;padding:5rem 2.5rem;text-align:center}
+    .wl-hero h1{font-family:'Georgia',serif;font-size:42px;font-weight:400;color:#F5F0E8;margin-bottom:1rem}
+    .wl-hero p{font-size:15px;color:rgba(245,240,232,0.5);max-width:400px;margin:0 auto 2.5rem;line-height:1.7}
+    .wl-big-form{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:0 auto}
+    .wl-big-form input{background:#141414;border:0.5px solid rgba(245,240,232,0.15);border-radius:8px;padding:12px 16px;color:#F5F0E8;font-size:14px;font-family:'Inter',sans-serif;outline:none}
+    .wl-big-form input::placeholder{color:rgba(245,240,232,0.25)}
+    .wl-perks{padding:4rem 2.5rem;max-width:720px;margin:0 auto}
+    .wl-perks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+    .perk{background:white;border:0.5px solid rgba(26,23,20,0.1);border-radius:10px;padding:1.25rem}
+    .perk-n{font-size:22px;font-family:'Georgia',serif;color:#C4622D;margin-bottom:6px}
+    .perk h4{font-size:13px;font-weight:500;color:#1A1714;margin-bottom:4px}
+    .perk p{font-size:12px;color:rgba(26,23,20,0.45);line-height:1.5}
+
+    /* TOAST */
+    .toast{display:none;position:fixed;bottom:24px;right:24px;background:#1A1714;color:#FAF7F2;padding:10px 18px;border-radius:8px;font-size:13px;z-index:999;font-family:'Inter',sans-serif}
+    .toast.show{display:block}
+  </style>
+</head>
+<body>
+
+<div id="site">
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="nav-logo" onclick="go('home')">
+      <svg width="34" height="20" viewBox="0 0 34 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="#C4622D" stroke-width="1.5"/>
+        <circle cx="20" cy="10" r="8" fill="none" stroke="#1A1714" stroke-width="1.5"/>
+      </svg>
+      <span class="logo-text">State of Us</span>
+    </a>
+    <div class="nav-links">
+      <button class="nav-link active" id="nl-home" onclick="go('home')">Home</button>
+      <button class="nav-link" id="nl-hiw" onclick="go('hiw')">How It Works</button>
+      <button class="nav-link" id="nl-offsite" onclick="go('offsite')">Offsite</button>
+      <button class="nav-link" id="nl-report" onclick="go('report')">The Report</button>
+      <button class="nav-link" id="nl-waitlist" onclick="go('waitlist')">Early Access</button>
+    </div>
+    <button class="nav-cta" onclick="go('waitlist')">Join Waitlist</button>
+  </nav>
+
+  <!-- ══ HOME ══ -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <h1>State of Us — the offsite your relationship has been missing.</h1>
+      <p>Align on money, time, and life — then get away together to actually talk about it.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="go('waitlist')">Join the Waitlist</button>
+        <button class="btn-ghost" onclick="go('hiw')">See How It Works</button>
+      </div>
+    </div>
+
+    <div class="home-pain">
+      <div class="pain-grid">
+        <div class="pain-item">
+          <p class="pain-q">"We manage finances in separate apps."</p>
+          <p class="pain-a">State of Us fixes that.</p>
+        </div>
+        <div class="pain-item">
+          <p class="pain-q">"Our social life runs on crossed wires."</p>
+          <p class="pain-a">State of Us fixes that.</p>
+        </div>
+        <div class="pain-item">
+          <p class="pain-q">"The big conversations never happen."</p>
+          <p class="pain-a">State of Us fixes that.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-pillars">
+      <p class="sec-label">The product</p>
+      <p class="sec-h">Everything in one place.</p>
+      <div class="pillars-grid">
+        <div class="pillar" onclick="go('report')">
+          <span class="pillar-badge">Powered by Monarch Money</span>
+          <h3>Know your numbers.</h3>
+          <p>Your State of Us report auto-generates before every offsite — net worth, cashflow, and the conversations your data says you need to have.</p>
+        </div>
+        <div class="pillar" onclick="go('hiw')">
+          <span class="pillar-badge">Syncs with Partiful + Google</span>
+          <h3>See how you spend your time.</h3>
+          <p>One couples view across both calendars. Pending invites, priorities, and the gap between what you say matters and your actual weekends.</p>
+        </div>
+        <div class="pillar" onclick="go('offsite')">
+          <span class="pillar-badge">Curated venues</span>
+          <h3>Book the room. Run the agenda.</h3>
+          <p>Boutique hotels, cabins, city retreats — filtered for couples who came to plan, not vacation. Every booking includes a structured agenda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-report">
+      <div class="report-inner">
+        <div>
+          <p class="sec-label">Finance layer</p>
+          <p style="font-family:'Georgia',serif;font-size:28px;font-weight:400;color:#1A1714;line-height:1.3;margin-bottom:1rem;">Your State of Us report.</p>
+          <p style="font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7;margin-bottom:1.5rem;">Generated 48 hours before every offsite. Pulls live data from Monarch, surfaces where you're aligned and where you need to talk.</p>
+          <button class="btn-primary" onclick="go('report')">See the full report →</button>
+        </div>
+        <div class="report-card">
+          <div class="rcard-head">
+            <span class="rcard-title">State of Us — Q2</span>
+            <span class="rcard-date">June 2025</span>
+          </div>
+          <div class="metric"><span class="metric-l">Combined net worth</span><span class="metric-v">$284,500</span></div>
+          <div class="metric"><span class="metric-l">Monthly cashflow</span><span class="metric-v up">+$3,200</span></div>
+          <div class="metric"><span class="metric-l">House fund progress</span><span class="metric-v">67%</span></div>
+          <div class="metric" style="border:none;"><span class="metric-l">Dining spend</span><span class="metric-v ov">$840 over</span></div>
+          <div style="margin-top:1rem;padding-top:0.75rem;border-top:0.5px solid rgba(26,23,20,0.08);">
+            <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(26,23,20,0.3);margin-bottom:0.5rem;">Agenda topics</p>
+            <div class="agenda-item"><div class="adot"></div><p class="atext">House timeline — 8 months ahead of plan</p></div>
+            <div class="agenda-item"><div class="adot"></div><p class="atext">Dining spend — over budget 3 months running</p></div>
+            <div class="agenda-item" style="border:none;"><div class="adot"></div><p class="atext">$12K uninvested in checking</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREMIUM FEATURES -->
+    <div class="home-premium">
+      <p class="sec-label">Premium</p>
+      <p class="sec-h">The people you need, already vetted.</p>
+      <p class="premium-intro">Premium members get access to a curated network of professionals — matched to your goals, not a Google search. Word-of-mouth quality, without the ask. Examples of who you'll find:</p>
+      <div class="premium-grid">
+        <div class="premium-item">
+          <div class="premium-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="12" height="6" rx="1" stroke="#C4622D" stroke-width="1.2" fill="none"/><path d="M5 8V5a3 3 0 016 0v3" stroke="#C4622D" stroke-width="1.2" fill="none"/></svg>
+          </div>
+          <h4>Lenders</h4>
+          <p>Pre-vetted mortgage brokers who work with couples at your stage.</p>
+        </div>
+        <div class="premium-item">
+          <div class="premium-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13l4-4 3 3 5-6" stroke="#C4622D" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <h4>Real Estate Agents</h4>
+          <p>Agents who specialize in first purchases and investment properties.</p>
+        </div>
+        <div class="premium-item">
+          <div class="premium-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 6v8H2V6L8 2z" stroke="#C4622D" stroke-width="1.2" fill="none"/><rect x="6" y="10" width="4" height="4" stroke="#C4622D" stroke-width="1.2" fill="none"/></svg>
+          </div>
+          <h4>Contractors</h4>
+          <p>Trusted contractors for renovations, additions, and new builds.</p>
+        </div>
+        <div class="premium-item">
+          <div class="premium-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13V7l5-5 5 5v6" stroke="#C4622D" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <h4>Architects</h4>
+          <p>Design professionals for couples planning to build or significantly renovate.</p>
+        </div>
+        <div class="premium-item">
+          <div class="premium-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="#C4622D" stroke-width="1.2" fill="none"/><path d="M3 14c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="#C4622D" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+          </div>
+          <h4>Fertility Specialists</h4>
+          <p>Specialists for couples navigating family planning conversations.</p>
+        </div>
+      </div>
+      <p class="premium-note"><em>Word-of-mouth gold, made easy.</em> The network grows based on what couples actually need — these are just the starting categories.</p>
+    </div>
+
+    <div class="home-waitlist">
+      <h2>Be the first couple to get State of Us.</h2>
+      <p>Early access. No spam. Just the product when it's ready.</p>
+      <div class="wl-form">
+        <input type="email" placeholder="your@email.com"/>
+        <button class="btn-primary">Join Waitlist</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span class="foot-logo">State of Us</span>
+      <div class="foot-links">
+        <button class="foot-link" onclick="go('hiw')">How It Works</button>
+        <button class="foot-link" onclick="go('offsite')">Offsite</button>
+        <button class="foot-link" onclick="go('report')">The Report</button>
+        <button class="foot-link" onclick="go('waitlist')">Early Access</button>
+      </div>
+      <span class="foot-tag">Built for the partnership, not the problem.</span>
+    </footer>
+  </div>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <div class="page" id="page-hiw">
+    <div class="hiw-hero">
+      <h1>How it works.</h1>
+      <p>From picking your package to the conversation that changes things — here's the full picture.</p>
+    </div>
+
+    <!-- 4-step flow -->
+    <div class="step-flow">
+      <div class="step-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-title">Pick your package</div>
+          <div class="step-desc">1 Night Quick Reset or Weekend Summit — based on how much ground you need to cover.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-title">Pick your setting</div>
+          <div class="step-desc">Forest, coastal, mountain, city — matched to your schedule, budget, and the kind of headspace you're after.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-title">Your report arrives</div>
+          <div class="step-desc">48 hours before your offsite, your State of Us report and structured agenda are delivered automatically.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-title">Spark Cards guide the talk</div>
+          <div class="step-desc">Personalized prompts generated from your data — so the conversation starts where it actually needs to.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Pick your package -->
+    <div class="package-section">
+      <p class="sec-label" style="text-align:center;">Step 1</p>
+      <p class="sec-h">Pick your package.</p>
+      <div class="package-grid">
+        <div class="pkg-card sel" onclick="selectPkg(this)">
+          <span class="pkg-badge">1 Night</span>
+          <h3>Quick Reset</h3>
+          <p>One focused topic. One night away. For when something specific needs airtime and you don't want to wait for a weekend.</p>
+          <div class="pkg-includes"><strong>Includes:</strong> State of Us report · Structured agenda · Spark Cards</div>
+        </div>
+        <div class="pkg-card" onclick="selectPkg(this)">
+          <span class="pkg-badge">Weekend</span>
+          <h3>Weekend Summit</h3>
+          <p>All the main topics — finances, social priorities, big picture, long-term goals. The full picture, in one dedicated weekend.</p>
+          <div class="pkg-includes"><strong>Includes:</strong> State of Us report · Full agenda · Spark Cards · Premium network access</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 preview -->
+    <div class="step-flow" style="background:#FAF7F2;">
+      <p class="sec-label" style="text-align:center;">Step 2</p>
+      <p class="sec-h">Pick your setting.</p>
+      <p style="text-align:center;font-size:14px;color:rgba(26,23,20,0.5);max-width:460px;margin:0 auto 1.5rem;line-height:1.7;">Browse curated venues on the Offsite page — filtered by type, distance, and what you're trying to get done.</p>
+      <div style="text-align:center;">
+        <button class="btn-primary" onclick="go('offsite')">Browse venues →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Report (included in all packages) -->
+    <div class="home-report" style="background:white;">
+      <div class="report-inner">
+        <div>
+          <p class="sec-label">Step 3 · Included in every package</p>
+          <p style="font-family:'Georgia',serif;font-size:28px;font-weight:400;color:#1A1714;line-height:1.3;margin-bottom:1rem;">Your State of Us report.</p>
+          <p style="font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7;margin-bottom:0.75rem;">Generated 48 hours before every offsite — net worth, cashflow, goal progress, and where your data says you're out of sync. Automatically delivered. No setup required.</p>
+          <p style="font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7;margin-bottom:1.5rem;">Every package includes the full report. It's the foundation everything else builds on.</p>
+          <button class="btn-primary" onclick="go('report')">See the full report →</button>
+        </div>
+        <div class="report-card">
+          <div class="rcard-head">
+            <span class="rcard-title">State of Us — Q2</span>
+            <span class="rcard-date">June 2025</span>
+          </div>
+          <div class="metric"><span class="metric-l">Combined net worth</span><span class="metric-v">$284,500</span></div>
+          <div class="metric"><span class="metric-l">Monthly cashflow</span><span class="metric-v up">+$3,200</span></div>
+          <div class="metric"><span class="metric-l">House fund progress</span><span class="metric-v">67%</span></div>
+          <div class="metric" style="border:none;"><span class="metric-l">Dining spend</span><span class="metric-v ov">$840 over</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3b: Agenda example -->
+    <div class="agenda-section" style="background:#FAF7F2;">
+      <div class="agenda-inner">
+        <div>
+          <p class="sec-label">Also included · Example agenda</p>
+          <p style="font-family:'Georgia',serif;font-size:28px;font-weight:400;color:#1A1714;line-height:1.3;margin-bottom:1rem;">A structured agenda, ready when you arrive.</p>
+          <p style="font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7;">Built from your report and delivered the morning of your offsite. The agenda structures the day so you're not starting from scratch — finance, social priorities, and goals, in the order that makes sense for your conversation.</p>
+        </div>
+        <div class="agenda-card">
+          <div class="ahead">
+            <div><div class="avname">Timber & Pine Cabin</div><div class="avloc">Guerneville · Weekend Summit</div></div>
+            <div class="adate">Saturday<br/>June 14</div>
+          </div>
+          <div class="ablock"><div class="atime">9:00 AM</div><div class="atitle">Arrival & morning coffee</div><div class="asub">Settle in. No agenda yet.</div><span class="atag at-fr">Unstructured</span></div>
+          <div class="ablock"><div class="atime">10:30 AM</div><div class="atitle">State of Us — Finance review</div><div class="asub">Net worth, cashflow, house fund</div><span class="atag at-f">Finance</span></div>
+          <div class="ablock"><div class="atime">12:30 PM</div><div class="atitle">Lunch — walk the river trail</div><div class="asub">Step away. Let things settle.</div><span class="atag at-fr">Nature break</span></div>
+          <div class="ablock"><div class="atime">2:00 PM</div><div class="atitle">Social priorities — next 90 days</div><div class="asub">Calendar audit, Partiful, travel</div><span class="atag at-s">Social</span></div>
+          <div class="ablock" style="border:none;"><div class="atime">Evening</div><div class="atitle">Year-ahead goals</div><div class="asub">Big moves, what you're building toward</div><span class="atag at-g">Goals</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Spark Cards -->
+    <div class="spark-section">
+      <p class="sec-label" style="text-align:center;">Step 4</p>
+      <p class="sec-h">Spark Cards.</p>
+      <div class="spark-intro">
+        <p>Personalized conversation prompts generated from your data and how you communicate. Not generic icebreakers — specific questions built from your numbers, your goals, and your dynamic as a couple.</p>
+      </div>
+
+      <div class="cards-layout">
+        <div class="sidebar">
+          <div class="scard">
+            <div class="sc-label">How you communicate</div>
+            <div class="sc-row"><span class="sc-k">Feedback style</span><span class="sc-v">Direct</span></div>
+            <div class="sc-row"><span class="sc-k">Processing</span><span class="sc-v">Think first</span></div>
+            <div class="sc-row"><span class="sc-k">Conflict mode</span><span class="sc-v">Avoidant</span></div>
+            <div class="sc-row" style="border:none;"><span class="sc-k">Motivation</span><span class="sc-v">Goal-oriented</span></div>
+            <div class="bar-wrap">
+              <div class="bar-labels"><span>Sofia — talks through</span><span>James — sits with it</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:35%"></div></div>
+              <div class="bar-labels"><span>Emotional</span><span>Logical</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+            </div>
+          </div>
+          <div class="scard">
+            <div class="sc-label">Model confidence</div>
+            <div class="sc-row"><span class="sc-k">Finance comfort</span><span class="sc-v md">Medium</span></div>
+            <div class="sc-row"><span class="sc-k">Goals alignment</span><span class="sc-v hi">High</span></div>
+            <div class="sc-row"><span class="sc-k">Social priorities</span><span class="sc-v md">Medium</span></div>
+            <div class="sc-row" style="border:none;"><span class="sc-k">Feedback comfort</span><span class="sc-v lo">Low</span></div>
+          </div>
+          <div class="scard">
+            <div class="sc-label">Today's topics</div>
+            <span class="tpill on"><span class="tpdot"></span>House fund</span>
+            <span class="tpill on"><span class="tpdot"></span>Dining budget</span>
+            <span class="tpill on"><span class="tpdot"></span>Fall travel</span>
+            <span class="tpill"><span class="tpdot"></span>Career moves</span>
+            <span class="tpill"><span class="tpdot"></span>Investments</span>
+          </div>
+        </div>
+
+        <div class="card-feed">
+          <div class="ccard feat">
+            <div class="ctop">
+              <span class="ctype">Spark Card · Finance</span>
+              <div class="cbadges"><span class="cbadge cb-f">From Monarch data</span><span class="cbadge cb-a">Personalized</span></div>
+            </div>
+            <div class="cq">"You're ahead on the house fund — but dining spend has been over budget for three months. Which feels more important to talk about first?"</div>
+            <div class="cctx"><strong>Why this card:</strong> $80,400 saved toward $120K goal — 8 months ahead of plan. Dining averaging $760 over budget monthly. The model lets you decide the priority rather than assuming.</div>
+            <div class="cprompts">
+              <button class="cpbtn" onclick="selectPrompt(this)">"The house fund — let's talk about moving the timeline up."</button>
+              <button class="cpbtn" onclick="selectPrompt(this)">"The dining spend — I've been thinking about this too."</button>
+              <button class="cpbtn" onclick="selectPrompt(this)">"Both — I think they're connected."</button>
+            </div>
+            <div class="cfoot">
+              <span class="clearn"><span class="ldot"></span>Model learning from your response</span>
+              <div class="cacts"><button class="abtn">Skip</button><button class="abtn pri">Start here</button></div>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ctop">
+              <span class="ctype">Spark Card · Communication</span>
+              <div class="cbadges"><span class="cbadge cb-a">Adapted to James</span></div>
+            </div>
+            <div class="cq">"Before we go further — James, how are you feeling about this conversation so far?"</div>
+            <div class="cctx"><strong>Why this card:</strong> James's profile flags think-first processing and low feedback comfort. The model inserts a low-pressure check-in to prevent shutdown before harder topics.</div>
+            <div class="cprompts">
+              <button class="cpbtn" onclick="selectPrompt(this)">"Good — I came prepared for this one."</button>
+              <button class="cpbtn" onclick="selectPrompt(this)">"A little tense. Can we slow down?"</button>
+              <button class="cpbtn" onclick="selectPrompt(this)">"Fine. Let's keep going."</button>
+            </div>
+            <div class="cfoot">
+              <span class="clearn"><span class="ldot"></span>Updates James's communication model</span>
+              <div class="cacts"><button class="abtn">Skip</button><button class="abtn pri">Ask it</button></div>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ctop">
+              <span class="ctype">Spark Card · Goals</span>
+              <div class="cbadges"><span class="cbadge cb-s">From calendar data</span><span class="cbadge cb-a">Personalized</span></div>
+            </div>
+            <div class="cq">"You've saved six trip ideas on Instagram in the last 60 days and taken zero. What's actually getting in the way?"</div>
+            <div class="cctx"><strong>Why this card:</strong> 6 of 8 weekends fully committed to others' events. Aspiration gap between saved content and booked plans is a strong predictor of social burnout.</div>
+            <div class="cprompts">
+              <button class="cpbtn" onclick="selectPrompt(this)">"Money — we keep deprioritizing it for the house."</button>
+              <button class="cpbtn" onclick="selectPrompt(this)">"We never actually make a decision together."</button>
+              <button class="cpbtn" onclick="selectPrompt(this)">"Honestly, I don't know. That's the problem."</button>
+            </div>
+            <div class="cfoot">
+              <span class="clearn"><span class="ldot"></span>Model learning from your response</span>
+              <div class="cacts"><button class="abtn">Skip</button><button class="abtn pri">Discuss</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span class="foot-logo">State of Us</span>
+      <div class="foot-links">
+        <button class="foot-link" onclick="go('home')">Home</button>
+        <button class="foot-link" onclick="go('offsite')">Offsite</button>
+        <button class="foot-link" onclick="go('waitlist')">Early Access</button>
+      </div>
+      <span class="foot-tag">Built for the partnership, not the problem.</span>
+    </footer>
+  </div>
+
+  <!-- ══ OFFSITE ══ -->
+  <div class="page" id="page-offsite">
+    <div class="off-hero">
+      <h1>Step away. Show up differently.</h1>
+      <p>Curated venues matched to your offsite type. Every booking includes your State of Us report, a structured agenda, and Spark Cards.</p>
+      <div class="off-types">
+        <div class="otype sel" onclick="selectType(this)">
+          <span class="otype-badge">1 Night</span>
+          <h3>Quick Reset</h3>
+          <p>One focused topic. One night away.</p>
+          <div class="otype-includes">State of Us report · Structured agenda · Spark Cards</div>
+        </div>
+        <div class="otype" onclick="selectType(this)">
+          <span class="otype-badge">Weekend</span>
+          <h3>Weekend Summit</h3>
+          <p>All main topics. Big picture and long-term goals.</p>
+          <div class="otype-includes">State of Us report · Full agenda · Spark Cards · Premium network access</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="venue-section">
+      <p class="sec-label">Curated venues</p>
+      <p class="sec-h">Find your setting.</p>
+      <div class="venue-grid">
+        <div class="vcard"><div class="vimg vforest"><span class="vtype">Forest</span></div><div class="vbody"><div class="vname">Timber & Pine Cabin</div><div class="vloc">Guerneville, Sonoma County</div><div class="vtags"><span class="vtag">Hot tub</span><span class="vtag">Full kitchen</span><span class="vtag">No WiFi</span></div><div class="vprice">$380/night</div></div></div>
+        <div class="vcard"><div class="vimg vcoast"><span class="vtype">Coastal</span></div><div class="vbody"><div class="vname">The Bluffs Hotel</div><div class="vloc">Carmel-by-the-Sea, CA</div><div class="vtags"><span class="vtag">Ocean view</span><span class="vtag">Fireplace</span><span class="vtag">Spa</span></div><div class="vprice">$520/night</div></div></div>
+        <div class="vcard"><div class="vimg vdesert"><span class="vtype">Desert</span></div><div class="vbody"><div class="vname">Juniper House</div><div class="vloc">Joshua Tree, CA</div><div class="vtags"><span class="vtag">Stargazing</span><span class="vtag">Pool</span><span class="vtag">Remote</span></div><div class="vprice">$290/night</div></div></div>
+        <div class="vcard"><div class="vimg vmountain"><span class="vtype">Mountain</span></div><div class="vbody"><div class="vname">Ridge House</div><div class="vloc">Tahoe City, CA</div><div class="vtags"><span class="vtag">Lake views</span><span class="vtag">Fireplace</span><span class="vtag">Ski-in</span></div><div class="vprice">$440/night</div></div></div>
+        <div class="vcard"><div class="vimg vwine"><span class="vtype">Wine Country</span></div><div class="vbody"><div class="vname">The Farmhouse</div><div class="vloc">Healdsburg, CA</div><div class="vtags"><span class="vtag">Vineyard</span><span class="vtag">Chef kitchen</span><span class="vtag">Pool</span></div><div class="vprice">$495/night</div></div></div>
+        <div class="vcard"><div class="vimg vcity"><span class="vtype">Urban Day Pass</span></div><div class="vbody"><div class="vname">Hotel Zeppelin</div><div class="vloc">San Francisco, CA</div><div class="vtags"><span class="vtag">Day use</span><span class="vtag">Rooftop</span><span class="vtag">City</span></div><div class="vprice">$180/day</div></div></div>
+      </div>
+    </div>
+
+    <!-- Things to consider -->
+    <div class="consider-section">
+      <p class="sec-label">Choosing your setting</p>
+      <p class="sec-h">Things to consider.</p>
+      <div class="consider-grid">
+        <div class="consider-item">
+          <h4>How much ground do you need to cover?</h4>
+          <p>A Quick Reset works best when there's one specific thing that needs airtime. If you're overdue for a full check-in across finances, goals, and life direction — give yourself a weekend.</p>
+        </div>
+        <div class="consider-item">
+          <h4>How far do you need to get from normal life?</h4>
+          <p>Distance matters. A city day pass is convenient but you're still in your environment. A cabin with no WiFi signals to both of you that this time is different — and that changes the conversation.</p>
+        </div>
+        <div class="consider-item">
+          <h4>What kind of environment opens you up?</h4>
+          <p>Some couples think more clearly near water. Others need trees and quiet. Pick an environment that feels expansive — the setting is doing work even when you're not at the table.</p>
+        </div>
+        <div class="consider-item">
+          <h4>What's your budget — for the stay and the conversation?</h4>
+          <p>A $290/night cabin and a $520/night hotel both come with the same agenda and Spark Cards. Pick what won't add financial stress to the trip.</p>
+        </div>
+        <div class="consider-item">
+          <h4>Do you need WiFi for the report, or can you disconnect?</h4>
+          <p>Your State of Us report is delivered 48 hours in advance — you can print it or download it before you leave. No-WiFi properties often lead to the best offsites.</p>
+        </div>
+        <div class="consider-item">
+          <h4>Is this a recurring offsite or a one-time reset?</h4>
+          <p>If you plan to make this a habit, pick a setting you'd want to return to. Familiarity with a place lets you skip the tourist mode and go straight to the work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-section">
+      <div class="agenda-inner">
+        <div>
+          <p class="sec-label">What's waiting for you</p>
+          <p style="font-family:'Georgia',serif;font-size:28px;font-weight:400;color:#1A1714;line-height:1.3;margin-bottom:1rem;">You arrive. The agenda is waiting.</p>
+          <p style="font-size:14px;color:rgba(26,23,20,0.5);line-height:1.7;">Generated from your State of Us report and delivered the morning of your offsite. Finance, social priorities, and goals — structured so the conversation flows.</p>
+        </div>
+        <div class="agenda-card">
+          <div class="ahead">
+            <div><div class="avname">Timber & Pine Cabin</div><div class="avloc">Guerneville · Weekend Summit</div></div>
+            <div class="adate">Saturday<br/>June 14</div>
+          </div>
+          <div class="ablock"><div class="atime">9:00 AM</div><div class="atitle">Arrival & morning coffee</div><div class="asub">Settle in. No agenda yet.</div><span class="atag at-fr">Unstructured</span></div>
+          <div class="ablock"><div class="atime">10:30 AM</div><div class="atitle">State of Us — Finance review</div><div class="asub">Net worth, cashflow, house fund</div><span class="atag at-f">Finance</span></div>
+          <div class="ablock"><div class="atime">12:30 PM</div><div class="atitle">Lunch — walk the river trail</div><div class="asub">Step away. Let things settle.</div><span class="atag at-fr">Nature break</span></div>
+          <div class="ablock"><div class="atime">2:00 PM</div><div class="atitle">Social priorities — next 90 days</div><div class="asub">Calendar audit, Partiful, travel</div><span class="atag at-s">Social</span></div>
+          <div class="ablock" style="border:none;"><div class="atime">Evening</div><div class="atitle">Year-ahead goals</div><div class="asub">Big moves, what you're building toward</div><span class="atag at-g">Goals</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nature-strip">
+      <p class="sec-label">Why it works</p>
+      <p class="sec-h">Nature isn't the backdrop. It's part of the agenda.</p>
+      <div class="nature-grid">
+        <div class="nfeat">
+          <div class="nicon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3 Q7 11 7 18 Q7 23 14 25 Q21 23 21 18 Q21 11 14 3Z" stroke="#0F6E56" stroke-width="1.2" fill="none"/></svg></div>
+          <h4>Forest</h4><p>Tree canopy reduces cortisol. Better conversations start here.</p>
+        </div>
+        <div class="nfeat">
+          <div class="nicon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M3 18 Q8 11 14 14 Q20 18 25 11" stroke="#185FA5" stroke-width="1.2" fill="none"/></svg></div>
+          <h4>Coastal</h4><p>Open horizons shift perspective. Hard conversations feel smaller.</p>
+        </div>
+        <div class="nfeat">
+          <div class="nicon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="9" r="5" stroke="#BA7517" stroke-width="1.2" fill="none"/><path d="M5 25 Q10 17 14 20 Q18 23 23 25" stroke="#BA7517" stroke-width="1.2" fill="none"/></svg></div>
+          <h4>Desert</h4><p>Stillness and stars. The questions you've avoided finally surface.</p>
+        </div>
+        <div class="nfeat">
+          <div class="nicon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M7 24 L14 6 L21 24" stroke="#534AB7" stroke-width="1.2" fill="none"/></svg></div>
+          <h4>Mountain</h4><p>Physical elevation changes mental elevation. Think bigger at altitude.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span class="foot-logo">State of Us</span>
+      <div class="foot-links">
+        <button class="foot-link" onclick="go('home')">Home</button>
+        <button class="foot-link" onclick="go('hiw')">How It Works</button>
+        <button class="foot-link" onclick="go('waitlist')">Early Access</button>
+      </div>
+      <span class="foot-tag">Built for the partnership, not the problem.</span>
+    </footer>
+  </div>
+
+  <!-- ══ REPORT ══ -->
+  <div class="page" id="page-report">
+    <div class="rep-hero">
+      <h1>Your State of Us report.</h1>
+      <p>Generated 48 hours before every offsite. Read-only access — we never touch your transactions.</p>
+    </div>
+    <div class="rep-main">
+      <div class="rep-grid">
+        <div class="stat-card"><div class="stat-label">Combined net worth</div><div class="stat-val">$284,500</div><div class="stat-sub">Up $14,200 from last quarter</div></div>
+        <div class="stat-card"><div class="stat-label">Monthly cashflow</div><div class="stat-val up">+$3,200</div><div class="stat-sub">Income $14,200 · Spending $11,000</div></div>
+        <div class="stat-card"><div class="stat-label">House down payment</div><div class="stat-val">67%</div><div class="stat-sub">$80,400 of $120,000 · 8mo ahead</div></div>
+        <div class="stat-card"><div class="stat-label">Dining spend</div><div class="stat-val ov">$1,640</div><div class="stat-sub">$840 over $800 budget this month</div></div>
+      </div>
+      <div class="rep-full">
+        <div class="rep-full-head">
+          <span style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(26,23,20,0.35);">Spending by category</span>
+          <span style="font-size:11px;color:rgba(26,23,20,0.3);">vs. budget</span>
+        </div>
+        <div class="spend-row"><span class="spend-cat">Dining</span><div class="spend-bar-wrap"><div class="spend-track"><div class="spend-fill" style="width:100%;background:#C4622D;"></div></div><div class="spend-nums"><span class="spend-spent">$1,640 spent</span><span class="spend-budget">$800 budget</span></div></div></div>
+        <div class="spend-row"><span class="spend-cat">Groceries</span><div class="spend-bar-wrap"><div class="spend-track"><div class="spend-fill" style="width:88%;background:#1D9E75;"></div></div><div class="spend-nums"><span class="spend-spent">$528 spent</span><span class="spend-budget">$600 budget</span></div></div></div>
+        <div class="spend-row"><span class="spend-cat">Travel</span><div class="spend-bar-wrap"><div class="spend-track"><div class="spend-fill" style="width:42%;background:#1D9E75;"></div></div><div class="spend-nums"><span class="spend-spent">$420 spent</span><span class="spend-budget">$1,000 budget</span></div></div></div>
+        <div class="spend-row" style="border:none;"><span class="spend-cat">Entertainment</span><div class="spend-bar-wrap"><div class="spend-track"><div class="spend-fill" style="width:75%;background:#1D9E75;"></div></div><div class="spend-nums"><span class="spend-spent">$375 spent</span><span class="spend-budget">$500 budget</span></div></div></div>
+      </div>
+      <div class="agenda-full">
+        <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(26,23,20,0.3);margin-bottom:1rem;">Auto-generated agenda topics</p>
+        <div class="agenda-item"><div class="adot"></div><p class="atext">House timeline — you're 8 months ahead of plan. Is it time to move the target date up?</p></div>
+        <div class="agenda-item"><div class="adot"></div><p class="atext">Dining spend — $840 over budget for 3 consecutive months. Is the budget wrong or the behavior?</p></div>
+        <div class="agenda-item" style="border:none;"><div class="adot"></div><p class="atext">$12K sitting uninvested in checking. What's the right move — house fund, index funds, or both?</p></div>
+      </div>
+    </div>
+    <footer class="footer">
+      <span class="foot-logo">State of Us</span>
+      <div class="foot-links">
+        <button class="foot-link" onclick="go('home')">Home</button>
+        <button class="foot-link" onclick="go('offsite')">Offsite</button>
+        <button class="foot-link" onclick="go('waitlist')">Early Access</button>
+      </div>
+      <span class="foot-tag">Built for the partnership, not the problem.</span>
+    </footer>
+  </div>
+
+  <!-- ══ WAITLIST ══ -->
+  <div class="page" id="page-waitlist">
+    <div class="wl-hero">
+      <h1>Be the first couple to get State of Us.</h1>
+      <p>Early access. No spam. Just the product when it's ready.</p>
+      <div class="wl-big-form">
+        <input type="email" placeholder="your@email.com"/>
+        <input type="email" placeholder="partner@email.com"/>
+        <button class="btn-primary" style="padding:12px;">Join the Waitlist</button>
+      </div>
+    </div>
+    <div class="wl-perks">
+      <p class="sec-label">Why join early</p>
+      <p class="sec-h">Early couples get more.</p>
+      <div class="wl-perks-grid">
+        <div class="perk"><div class="perk-n">01</div><h4>First offsite free</h4><p>First 50 couples get their first offsite booking fee waived.</p></div>
+        <div class="perk"><div class="perk-n">02</div><h4>Founding rate</h4><p>Lock in $14.99/mo forever — half the standard price.</p></div>
+        <div class="perk"><div class="perk-n">03</div><h4>Shape the product</h4><p>Direct access to the team. Your feedback builds what comes next.</p></div>
+      </div>
+    </div>
+    <footer class="footer">
+      <span class="foot-logo">State of Us</span>
+      <div class="foot-links">
+        <button class="foot-link" onclick="go('home')">Home</button>
+        <button class="foot-link" onclick="go('hiw')">How It Works</button>
+        <button class="foot-link" onclick="go('offsite')">Offsite</button>
+      </div>
+      <span class="foot-tag">Built for the partnership, not the problem.</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Model updated ✓</div>
+</div>
+
+<script>
+  function go(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    var nl = document.getElementById('nl-' + page);
+    if (nl) nl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  function selectPrompt(btn) {
+    btn.closest('.cprompts').querySelectorAll('.cpbtn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    var toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2000);
+  }
+  function selectType(el) {
+    document.querySelectorAll('.otype').forEach(o => o.classList.remove('sel'));
+    el.classList.add('sel');
+  }
+  function selectPkg(el) {
+    document.querySelectorAll('.pkg-card').forEach(p => p.classList.remove('sel'));
+    el.classList.add('sel');
+  }
+</script>
+</body>
+</html>
